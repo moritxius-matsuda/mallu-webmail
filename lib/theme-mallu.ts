@@ -164,9 +164,9 @@ html:not([data-login-bg]) body[data-theme-skin="${MALLU_THEME_ID}"] .login-backd
   position: absolute;
   inset: 0;
   background-color: var(--color-primary);
-  -webkit-mask: url("${LINIENWERK}") 0 0 / 560px repeat;
-  mask: url("${LINIENWERK}") 0 0 / 560px repeat;
-  opacity: 0.16;
+  -webkit-mask: url("${LINIENWERK}") 0 0 / 380px repeat;
+  mask: url("${LINIENWERK}") 0 0 / 380px repeat;
+  opacity: 0.13;
 }
 html:not([data-login-bg]) body[data-theme-skin="${MALLU_THEME_ID}"] .login-backdrop::after {
   content: "";
@@ -175,7 +175,7 @@ html:not([data-login-bg]) body[data-theme-skin="${MALLU_THEME_ID}"] .login-backd
   background: radial-gradient(60% 70% at 50% 45%, var(--color-sidebar) 30%, transparent 100%);
 }
 .dark body[data-theme-skin="${MALLU_THEME_ID}"] .login-backdrop::before {
-  opacity: 0.12;
+  opacity: 0.085;
 }
 
 /* ── Code and addresses in the website's mono face ── */
