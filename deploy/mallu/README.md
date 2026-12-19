@@ -8,11 +8,12 @@ Das Webmail läuft als **Bulwark Lite direkt in Stalwart**, unter `https://mail.
 
 | Datei | Änderung |
 | --- | --- |
-| `lib/theme-mallu.ts` | Theme „mallu“: Farben der Website, eckige Formen, Skin von „Flat fields“ übernommen |
+| `lib/theme-mallu.ts` | Theme „mallu“ (Marke 2027): Moos, Funke, Kalk, Graphit wie die Website, eckige Formen, Linienwerk hinter der Anmeldung, Skin von „Flat fields“ übernommen |
 | `lib/builtin-themes.ts` | Theme „mallu“ registriert |
 | `lib/admin/types.ts` | „mallu“ ist Standard-Theme |
-| `app/(main)/layout.tsx` | Schriften Instrument Sans, Schibsted Grotesk, JetBrains Mono |
-| `public/branding/mallu-*.svg` | Logos und Bildmarke |
+| `app/(main)/layout.tsx` | Schriften Instrument Sans, Bricolage Grotesque, JetBrains Mono |
+| `public/branding/mallu-*.svg` | Logos, Zeichen und App-Icon aus `public/logo/` der Website (nicht von Hand ändern) |
+| `deploy/mallu/make-icons.mjs` | erzeugt die PNG-Icons (`public/icon-*.png`, `apple-touch-icon.png`): Zeichen in Funke auf Moos |
 | `scripts/lite/lib.mjs` | `LITE_EXTRA_CONFIG`: weitere Schlüssel für `config.json` aus einer Datei |
 | `deploy/mallu/lite-config.json` | Branding für Lite: Logos, Links, „Kundenpanel“ als Kontoverwaltung |
 | `deploy/mallu/build-lite.sh` | baut das Paket für Stalwart |

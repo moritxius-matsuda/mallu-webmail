@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { getLocaleDirection } from "@/i18n/direction";
-import { Geist, Geist_Mono, Hanken_Grotesk, Instrument_Sans, JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono, Hanken_Grotesk, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ServiceWorkerRegistration } from "@/components/service-worker-registration";
@@ -75,10 +75,10 @@ const malluBody = Instrument_Sans({
   preload: false,
   adjustFontFallback: false,
 });
-const malluDisplay = Schibsted_Grotesk({
+const malluDisplay = Bricolage_Grotesque({
   variable: "--font-mallu-display",
   subsets: ["latin", "latin-ext"],
-  weight: ["600", "800"],
+  weight: ["700"],
   display: "swap",
   preload: false,
   adjustFontFallback: false,

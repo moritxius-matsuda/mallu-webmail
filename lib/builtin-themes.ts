@@ -885,7 +885,7 @@ export const BUILTIN_THEMES: InstalledTheme[] = [
     name: 'mallu',
     version: '1.0.0',
     author: 'Built-in',
-    description: 'The mal.lu design: mallu blue, square shapes, Instrument Sans and Schibsted Grotesk',
+    description: 'The mal.lu design: Moos and Funke, square shapes, Instrument Sans and Bricolage Grotesque',
     css: malluCSS,
     skin: malluSkin,
     variants: ['light', 'dark'],
