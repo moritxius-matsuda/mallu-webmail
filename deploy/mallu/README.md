@@ -21,49 +21,27 @@ Das Webmail läuft als **Bulwark Lite direkt in Stalwart**, unter `https://mail.
 
 Alles andere ist unverändert. So bleiben Updates einfach (siehe unten).
 
-## Paket bauen
+## So kommt das Webmail auf die Mailserver
 
-```bash
-bash deploy/mallu/build-lite.sh
-```
+mallu Mail baut das Webmail selbst, in seiner GitHub Action (`.github/workflows/image.yml` in
+[mallu-mail](https://github.com/moritxius-matsuda/mallu-mail)): Die Stufe `webmail` im `Dockerfile` holt dieses
+Repository auf genau einem Commit (`ARG WEBMAIL_COMMIT`), baut Bulwark Lite für das Ziel „stalwart“ mit dem
+Branding aus `deploy/mallu/lite-config.json` und legt es ins Image. git prüft beim Holen die Prüfsummen aller
+Objekte, ein Release mit Zip und SHA-256 ist nicht mehr nötig.
 
-Ergebnis: `dist-mallu/mallu-webmail-stalwart.zip` und die Prüfsumme `…zip.sha256`. Beides als Release in diesem Repository hochladen:
+Neue Version ausrollen:
 
-```bash
-gh release create mallu-<version> dist-mallu/mallu-webmail-stalwart.zip dist-mallu/mallu-webmail-stalwart.zip.sha256 --target main \
-  --title "mallu Webmail <version>" --notes "Bulwark Lite für Stalwart im mallu-Design."
-```
+1. Änderungen hier auf `main` pushen.
+2. In mallu-mail im `Dockerfile` `WEBMAIL_COMMIT` auf den vollen Commit-Hash setzen und auf `main` pushen.
+   Die Action testet, baut das Image mit dem Webmail und schiebt es nach ghcr.io; die Mailserver holen es mit
+   `mallu-update`, einer nach dem anderen.
 
-Release-Tags ohne `v` davor, zum Beispiel `mallu-1.21.0-3`.
+Zum Ausprobieren baut `bash deploy/mallu/build-lite.sh` dasselbe Paket lokal
+(`dist-mallu/mallu-webmail-stalwart.zip`, mit `.sha256`).
 
-**Wichtig:** Bulwarks eigene Workflows laufen bei jedem Release mit und laden zusätzlich unveränderte Bulwark-Pakete hoch, darunter `bulwark-lite-stalwart.zip`. Diese Dateien nicht verwenden. In Stalwart immer `mallu-webmail-stalwart.zip` eintragen.
-
-## In Stalwart einbinden (einmalig)
-
-WebUI › Settings › Web Applications › neue Application:
-
-| Feld | Wert |
-| --- | --- |
-| Description | `mallu Webmail` |
-| Resource URL | `https://github.com/moritxius-matsuda/mallu-webmail/releases/download/<tag>/mallu-webmail-stalwart.zip` |
-| URL prefix | `/webmail` |
-
-Danach **Update applications** ausführen. Das Anlegen allein bindet nichts ein. Mit der CLI:
-
-```bash
-stalwart-cli create Application --field description='mallu Webmail' \
-  --field resourceUrl='https://github.com/moritxius-matsuda/mallu-webmail/releases/download/<tag>/mallu-webmail-stalwart.zip' \
-  --field 'urlPrefix={"/webmail":true}'
-stalwart-cli create Action/UpdateApps
-```
-
-Die Einstellung gilt für den ganzen Cluster. Jeder Mailserver lädt das Paket selbst herunter.
-
-## Update auf eine neue Version
-
-1. Neues Paket bauen und als neues Release hochladen.
-2. In Stalwart bei der Application die Resource URL auf den neuen Tag ändern und **Update applications** ausführen.
-3. Vorher die Prüfsumme des Downloads mit der `.sha256`-Datei vergleichen. Stalwart prüft das Paket nicht selbst.
+**Hinweis zu Releases:** Bulwarks eigene Workflows laufen bei jedem Release und laden unveränderte
+Bulwark-Pakete hoch, darunter `bulwark-lite-stalwart.zip`. Diese Dateien nie verwenden. Ältere Releases
+(`mallu-1.21.0-1` bis `-5`) stammen aus der Zeit, als das Paket noch als Release verteilt wurde.
 
 ## Den Fork aktuell halten
 
